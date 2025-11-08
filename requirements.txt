@@ -1,0 +1,9 @@
+ipython
+torch
+gradio
+transformers
+ollama
+reportlab
+python-docx
+markdown
+beautifulsoup4
