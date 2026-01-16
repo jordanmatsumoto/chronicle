@@ -1,6 +1,6 @@
 # Chronicle
 
-This repository contains **Chronicle**, an AI-powered meeting assistant built with **Python**, **Gradio**, **PyTorch**, and **Ollama**. Chronicle transcribes audio from meetings and generates structured, professional **meeting minutes in Markdown**, which can be exported as **PDF** or **Word documents**. It demonstrates **AI-assisted transcription and summarization**, **text processing**, and a simple user interface design.
+This repository contains Chronicle, an AI-powered meeting assistant built with Python, Gradio, PyTorch, and Ollama. Chronicle transcribes audio from meetings and generates structured, professional meeting minutes in Markdown, which can be exported as PDF or Word documents. It demonstrates AI-assisted transcription and summarization, text processing, and a simple user interface design.
 
 ## Screenshots
 
@@ -57,6 +57,24 @@ This repository contains **Chronicle**, an AI-powered meeting assistant built wi
 - **Preview Minutes:** View the generated Markdown summary before export.  
 - **Export PDF/Word:** Download the minutes in your preferred format.  
 
+## How Chronicle Works
+
+### Audio Transcription
+- Uses Hugging Face `transformers.pipeline` to transcribe English audio.  
+- Device-aware selection for CPU or Apple M-series GPU (MPS).  
+
+### Meeting Minutes Generation
+- Llama 3.2 model reads the transcript and produces structured Markdown minutes.  
+- System prompt enforces professional, concise formatting.  
+
+### Document Export
+- Markdown is parsed and formatted into PDF using ReportLab.  
+- Markdown is parsed and formatted into Word Document using `python-docx`.  
+
+### Gradio Interface
+- Allows live transcription updates, Markdown preview, and export buttons.  
+- Uses a custom Monochrome theme with a project icon for a polished UI.
+  
 ## Installation
 
 1. **Clone the repository**  
@@ -81,34 +99,3 @@ python chronicle.py
 
 5. **Open the Gradio interface**  
 A local URL and optional shareable public URL will appear in the console.
-
-## How Chronicle Works
-
-### Audio Transcription
-- Uses Hugging Face `transformers.pipeline` to transcribe English audio.  
-- Device-aware selection for CPU or Apple M-series GPU (MPS).  
-
-### Meeting Minutes Generation
-- Llama 3.2 model reads the transcript and produces structured Markdown minutes.  
-- System prompt enforces professional, concise formatting.  
-
-### Document Export
-- Markdown is parsed and formatted into PDF using ReportLab.  
-- Markdown is parsed and formatted into Word Document using `python-docx`.  
-
-### Gradio Interface
-- Allows live transcription updates, Markdown preview, and export buttons.  
-- Uses a custom Monochrome theme with a project icon for a polished UI.  
-
-## File Structure
-```
-chronicle/
-├── assets/
-│   ├── icons/
-│   └── screenshots/
-├── chronicle.py
-├── README.md
-├── requirements.txt
-├── .gitignore
-└── LICENSE
-```
